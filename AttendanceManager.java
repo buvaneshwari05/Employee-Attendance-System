@@ -7,7 +7,7 @@ public class AttendanceManager {
     private ArrayList<Employee> employees = new ArrayList<>();
     private ArrayList<AttendanceRecord> records = new ArrayList<>();
 
-        public void addEmployee(Employee e) {
+    public void addEmployee(Employee e) {
         if (findEmployee(e.getid()) != null) {
             System.out.println("ID already exists. Use a different ID.");
             return;
@@ -16,7 +16,6 @@ public class AttendanceManager {
         saveData();
         System.out.println("Employee added: " + e.getname());
     }
-    
 
     public Employee findEmployee(int id) {
         for (Employee e : employees) {
@@ -48,6 +47,19 @@ public class AttendanceManager {
             }
         }
         System.out.println("No open attendance found for ID " + id);
+    }
+
+    public ArrayList<Employee> getEmployees() { return employees; }
+
+    public ArrayList<AttendanceRecord> getRecords() { return records; }
+
+    public boolean hasOpenRecord(int id) {
+        for (AttendanceRecord r : records) {
+            if (r.getEmployeeId() == id && r.getOutTime() == null) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public void printReport() {
